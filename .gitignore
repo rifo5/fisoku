@@ -1,0 +1,5 @@
+.venv/
+veri/
+veri-demo/
+__pycache__/
+.pytest_cache/

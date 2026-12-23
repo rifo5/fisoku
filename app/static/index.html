@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>FişOku - fişten otomatik bütçe takibi</title>
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="ust">
+  <a class="marka" href="/"><img src="simge.svg" alt="" width="28" height="28">FişOku</a>
+  <div class="ust-eylem">
+    <a class="dugme sade" id="csv" href="/api/disa-aktar.csv" download>Excel'e aktar</a>
+    <button class="dugme" id="elle-ekle" type="button">Elle ekle</button>
+  </div>
+</header>
+
+<main>
+  <div class="giris">
+    <section class="kart yukle" id="yukle" aria-labelledby="yukle-baslik">
+      <label class="birak" id="birak">
+        <input type="file" id="dosya" accept="image/*,.heic,.heif" multiple>
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true"><path d="M11 5h26v38l-4.3-3-4.4 3-4.3-3-4.3 3-4.4-3L11 43z"/><path d="M17 15h14M17 22h14M17 29h8"/></svg>
+        <strong id="yukle-baslik">Fişinin fotoğrafını ekle</strong>
+        <span class="genis-ekran">Sürükleyip bırak, yapıştır ya da seçmek için tıkla</span>
+        <span class="dar-ekran">Fotoğraf çek ya da galeriden seç</span>
+      </label>
+      <p class="ornek" id="ornekler" hidden>Yanında fiş yoksa örnekle dene:</p>
+      <div class="okunuyor" id="okunuyor" role="status" hidden>
+        <div class="tarama"><img id="tarama-foto" alt=""></div>
+        <div><strong>Fiş okunuyor</strong><span id="okunuyor-not">Genelde birkaç saniye sürer.</span></div>
+      </div>
+    </section>
+
+    <section class="kart buay" aria-labelledby="buay-baslik">
+      <h2 id="buay-baslik">Bu ay</h2>
+      <p class="kahraman" id="buay-tutar">0,00 TL</p>
+      <div id="butce-durum"></div>
+      <form id="butce-form" hidden>
+        <label for="butce-girdi">Aylık bütçe (TL)</label>
+        <div class="satir"><input id="butce-girdi" inputmode="decimal" autocomplete="off" placeholder="12.000">
+          <button class="dugme ana" type="submit">Kaydet</button>
+          <button class="dugme sade" type="button" id="butce-vazgec">Vazgeç</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="filtre" role="group" aria-label="Filtreler">
+    <label>Dönem <select id="donem">
+      <option value="buay">Bu ay</option><option value="gecenay">Geçen ay</option><option value="30">Son 30 gün</option>
+      <option value="3ay" selected>Son 3 ay</option><option value="buyil">Bu yıl</option><option value="tumu">Tüm zamanlar</option>
+      <option value="ozel">Tarih seç</option></select></label>
+    <span id="ozel-aralik" hidden><label>Başlangıç <input type="date" id="tarih-bas"></label><label>Bitiş <input type="date" id="tarih-son"></label></span>
+    <label>Kategori <select id="kategori"><option value="">Hepsi</option></select></label>
+    <p class="ozet" id="ozet" aria-live="polite"></p>
+  </div>
+
+  <div class="grafikler" id="grafikler">
+    <section class="kart" aria-labelledby="zaman-baslik">
+      <div class="kart-bas"><h2 id="zaman-baslik">Haftalık harcama</h2>
+        <div class="secici" role="group" aria-label="Aralık">
+          <button type="button" data-dilim="haftalar" aria-pressed="true">Haftalık</button>
+          <button type="button" data-dilim="aylar" aria-pressed="false">Aylık</button></div></div>
+      <div id="zaman-grafik" class="cizim"></div>
+      <details class="tablo"><summary>Tablo olarak gör</summary><div id="zaman-tablo"></div></details>
+    </section>
+    <section class="kart" aria-labelledby="kategori-baslik">
+      <div class="kart-bas"><h2 id="kategori-baslik">En çok nereye gitti</h2></div>
+      <div id="kategori-grafik"></div>
+    </section>
+  </div>
+
+  <section class="kart" aria-labelledby="liste-baslik">
+    <div class="kart-bas"><h2 id="liste-baslik">Harcamalar</h2>
+      <input type="search" id="ara" placeholder="Mağaza ya da ürün ara" aria-label="Mağaza ya da ürün ara"></div>
+    <div id="liste"></div>
+  </section>
+</main>
+
+<dialog id="pencere" aria-labelledby="pencere-baslik">
+  <form id="fis-form" novalidate>
+    <div class="pencere-bas"><h2 id="pencere-baslik">Fişi kontrol et</h2><span id="sira"></span>
+      <button type="button" class="dugme sade" id="kapat" aria-label="Kapat">✕</button></div>
+    <div class="pencere-govde">
+      <div class="foto" id="foto-alani"><button type="button" id="foto-dugme" aria-label="Fotoğrafı büyüt ya da küçült"><img id="foto" alt="Fişin fotoğrafı"></button></div>
+      <div class="fis-kagit">
+        <div id="uyarilar" role="status"></div>
+        <label class="alan genis">Mağaza<input id="f-magaza" maxlength="120" autocomplete="off" required></label>
+        <div class="alanlar">
+          <label class="alan">Tarih<input id="f-tarih" type="date" required></label>
+          <label class="alan">Saat<input id="f-saat" type="time"></label>
+          <label class="alan">Kategori<select id="f-kategori"></select></label>
+        </div>
+        <table class="urunler"><thead><tr><th>Ürün</th><th>Adet</th><th>Tutar (TL)</th><th><span class="gizli">Sil</span></th></tr></thead><tbody id="f-urunler"></tbody></table>
+        <button type="button" class="dugme sade" id="satir-ekle">+ Ürün ekle</button>
+        <div class="toplam"><label for="f-toplam">TOPLAM (TL)</label><input id="f-toplam" inputmode="decimal" autocomplete="off" required></div>
+        <p class="denge" id="denge" aria-live="polite"></p>
+        <label class="alan genis">Not<input id="f-aciklama" maxlength="500" autocomplete="off" placeholder="İsteğe bağlı"></label>
+        <details id="metin-kutu"><summary>Fişten okunan ham metin</summary><pre id="metin"></pre></details>
+      </div>
+    </div>
+    <div class="pencere-alt"><button type="button" class="dugme tehlike" id="sil" hidden>Sil</button>
+      <p id="form-hata" role="alert"></p>
+      <button type="button" class="dugme" id="vazgec">Vazgeç</button><button type="submit" class="dugme ana" id="kaydet">Kaydet</button></div>
+  </form>
+</dialog>
+
+<div id="bildirim" role="status" aria-live="polite"></div>
+<div id="ipucu" class="ipucu" aria-hidden="true"></div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "fis-1-market": {
+    "magaza": "MAVİ SEPET MARKET",
+    "tarih": "2026-12-19",
+    "saat": "18:42",
+    "toplam": 555.52,
+    "kategori": "market",
+    "urunler": [
+      [
+        "YARIM YAĞLI SÜT 1L",
+        2,
+        77.0
+      ],
+      [
+        "TAM BUĞDAY EKMEK",
+        1,
+        22.5
+      ],
+      [
+        "DOMATES SALKIM",
+        0.845,
+        42.17
+      ],
+      [
+        "BEYAZ PEYNİR 600G",
+        1,
+        189.9
+      ],
+      [
+        "YUMURTA 15'Lİ",
+        1,
+        94.75
+      ],
+      [
+        "MADEN SUYU 200ML",
+        3,
+        36.0
+      ],
+      [
+        "BULAŞIK DETERJANI",
+        1,
+        84.95
+      ],
+      [
+        "ÇİKOLATALI GOFRET",
+        1,
+        18.25
+      ],
+      [
+        "İNDİRİM",
+        1,
+        -10.0
+      ]
+    ]
+  },
+  "fis-2-lokanta": {
+    "magaza": "ÇINARALTI LOKANTASI",
+    "tarih": "2026-12-16",
+    "saat": "12:58",
+    "toplam": 915.0,
+    "kategori": "yemek",
+    "urunler": [
+      [
+        "MERCİMEK ÇORBASI",
+        1,
+        85.0
+      ],
+      [
+        "ADANA DÜRÜM",
+        2,
+        480.0
+      ],
+      [
+        "ÇOBAN SALATA",
+        1,
+        95.0
+      ],
+      [
+        "AYRAN",
+        2,
+        90.0
+      ],
+      [
+        "KÜNEFE",
+        1,
+        165.0
+      ]
+    ]
+  },
+  "fis-3-akaryakit": {
+    "magaza": "UZUN YOL AKARYAKIT",
+    "tarih": "2026-12-12",
+    "saat": "08:15",
+    "toplam": 1413.9,
+    "kategori": "ulasim",
+    "urunler": [
+      [
+        "KURŞUNSUZ BENZİN 95",
+        22.5,
+        1269.0
+      ],
+      [
+        "CAM SUYU 3L",
+        1,
+        79.9
+      ],
+      [
+        "FİLTRE KAHVE",
+        1,
+        65.0
+      ]
+    ]
+  }
+}

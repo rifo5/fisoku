@@ -1,0 +1,8 @@
+fastapi>=0.115
+uvicorn>=0.32
+python-multipart>=0.0.18
+rapidocr==3.10.1
+onnxruntime>=1.22
+numpy>=1.26
+pillow>=11
+pillow-heif>=0.20
